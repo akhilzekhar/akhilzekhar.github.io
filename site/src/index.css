@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/martian-mono/400.css';
+@import '@fontsource/martian-mono/600.css';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/silkscreen/700.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  THE CABINET GRID — the visual world, as tokens.
+
+  A wall is a thousand identical modules pretending to be one picture. The page
+  is built from that fact: steel when unlit, primaries when lit, and a seam you
+  only notice when something is wrong. shadcn's semantic tokens below are
+  repointed at this world, so every borrowed component arrives already wearing it.
+*/
+
+@theme {
+  /* Cabinet steel — the unlit wall. Not black: a real cabinet off-state is grey
+     powder-coated aluminium, and black is the register this rebuild left behind. */
+  --color-steel-950: #0e1011;
+  --color-steel-900: #17191b;
+  --color-steel-850: #1d2022;
+  --color-steel-800: #232629;
+  --color-steel-700: #2f3336;
+  --color-steel-600: #3d4245;
+  --color-steel-500: #5b6165;
+  --color-steel-400: #7d8387;
+  --color-steel-300: #a4a9ac;
+  --color-steel-200: #c6cacc;
+  --color-steel-100: #dfe2e3;
+  --color-steel-050: #eef0f1;
+
+  /* Emissive — the wall lit. True LED primaries, used as light, never as fill. */
+  --color-led-r: #ff2e12;
+  --color-led-g: #12e052;
+  --color-led-b: #2e6bff;
+  --color-led-w: #fffdf6;
+
+  /* Calibration greyscale — the steps a wall is proved against. */
+  --color-cal-0: #000000;
+  --color-cal-1: #2b2b2b;
+  --color-cal-2: #575757;
+  --color-cal-3: #8a8a8a;
+  --color-cal-4: #bcbcbc;
+  --color-cal-5: #ffffff;
+
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-bricolage: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-pixel: 'Silkscreen', ui-monospace, monospace;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, monospace;
+
+  /* The module. Every measure on the page is a multiple of one cabinet. */
+  --spacing-cab: 4.5rem;
+
+  --ease-power: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-heading: var(--font-display);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+}
+
+/* A cabinet has square corners. The whole system inherits that. */
+:root {
+  --radius: 0px;
+
+  --background: var(--color-steel-900);
+  --foreground: var(--color-steel-100);
+  --card: var(--color-steel-850);
+  --card-foreground: var(--color-steel-100);
+  --popover: var(--color-steel-850);
+  --popover-foreground: var(--color-steel-100);
+  --primary: var(--color-led-r);
+  --primary-foreground: var(--color-led-w);
+  --secondary: var(--color-steel-700);
+  --secondary-foreground: var(--color-steel-050);
+  --muted: var(--color-steel-800);
+  --muted-foreground: var(--color-steel-300);
+  --accent: var(--color-steel-700);
+  --accent-foreground: var(--color-steel-050);
+  --destructive: var(--color-led-r);
+  --border: var(--color-steel-700);
+  --input: var(--color-steel-600);
+  --ring: var(--color-led-g);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --seam: color-mix(in srgb, var(--color-steel-950) 82%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-steel-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    background: var(--color-steel-900);
+    color: var(--color-steel-100);
+    font-family: var(--font-sans);
+    font-variation-settings: 'wdth' 100;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Browser surfaces belong to the design too. */
+  ::selection {
+    background: var(--color-led-r);
+    color: var(--color-led-w);
+  }
+
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--color-steel-950); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-steel-600);
+    border: 3px solid var(--color-steel-950);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-steel-500); }
+
+  * { scrollbar-color: var(--color-steel-600) var(--color-steel-950); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-led-g);
+    outline-offset: 3px;
+  }
+
+  input, textarea { caret-color: var(--color-led-r); }
+
+  a { text-underline-offset: 0.28em; text-decoration-thickness: 1px; }
+}
+
+@layer utilities {
+  /* Measured data reads as measured data. */
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* The seam: the gap between two cabinets on a real wall. */
+  .seam-grid {
+    background-image:
+      linear-gradient(to right, var(--seam) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--seam) 1px, transparent 1px);
+  }
+
+  .wdth-expanded { font-variation-settings: 'wdth' 125; }
+  .wdth-condensed { font-variation-settings: 'wdth' 78; }
+}
